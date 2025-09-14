@@ -1,0 +1,7 @@
+{
+  "name": "RunTracker",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
