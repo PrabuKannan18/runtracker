@@ -1,0 +1,30 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Run History</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  
+  <div *ngIf="isLoading" class="ion-text-center">
+    <p>Loading history...</p>
+  </div>
+  
+  <ion-list *ngIf="!isLoading && runHistory.length > 0" lines="full">
+    <ion-item *ngFor="let run of runHistory">
+      <ion-label>
+        <h2>Run with Friend ID: {{ run.friendId }}</h2>
+        <p>Distance: {{ run.distance | number:'1.2-2' }} km</p>
+        <p>Time: {{ run.time }} seconds</p>
+        <p>Date: {{ run.timestamp.toDate() | date:'short' }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+  
+  <div *ngIf="!isLoading && runHistory.length === 0" class="ion-text-center ion-padding">
+    <p>No run history found. Time to start running! 🏃‍♂️</p>
+  </div>
+</ion-content>

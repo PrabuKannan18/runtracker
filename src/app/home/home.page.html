@@ -1,20 +1,35 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <ion-title>RunTracker</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="signOut()">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+<ion-content class="ion-padding ion-text-center">
+  <div class="main-content">
+    <h1>Welcome! 👋</h1>
+    <p>Ready to start your run?</p>
+    <ion-button expand="block" (click)="startRunning()">
+      Start Running
+    </ion-button>
+    <ion-button expand="block" fill="outline" routerLink="/history">
+      View History
+    </ion-button>
   </div>
+
+  <ion-list *ngIf="recentRuns.length > 0">
+    <ion-list-header>
+      <ion-label>Recent Runs</ion-label>
+    </ion-list-header>
+    <ion-item *ngFor="let run of recentRuns">
+      <ion-label>
+        <h3>{{ run?.userName }}</h3>
+        <p>{{ run.distance | number:'1.2-2' }} km in {{ run.time }} seconds</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
 </ion-content>

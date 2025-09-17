@@ -1,0 +1,19 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Running</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding ion-text-center">
+  <div class="run-info">
+    <h1>Distance</h1>
+    <h2>{{ totalDistanceKm | number:'1.2-2' }} km</h2>
+    
+    <h1>Time</h1>
+    <h2>{{ totalTimeSeconds | numberToTime }}</h2>
+  </div>
+  
+  <ion-button expand="block" color="danger" (click)="stopRun()">
+    Stop Run
+  </ion-button>
+</ion-content>
